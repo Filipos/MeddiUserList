@@ -1,24 +1,29 @@
 import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import UserListDataProvider from './data-provider/user-list-data-provider';
+import UserList from './elements/user-list';
+import TextInput from './filters/text-input';
+import { FilterDataProvider } from './data-provider/filter-data-provider';
+import ResetButton from './filters/reset-button';
+import ReloadButton from './elements/relaod-button';
 
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <FilterDataProvider>
+        {({filterMap}) => (
+          <UserListDataProvider email={filterMap.email} name={filterMap.name}>
+            <h1>User List</h1>
+            <div style={{ padding: 16, display: 'flex', gap: 16 }}>
+              <TextInput name="name" placeholder="Search users..." />
+              <TextInput name="email" placeholder="Search by email..." />
+              <ResetButton />
+              <ReloadButton />
+            </div>
+            <UserList />
+          </UserListDataProvider>
+        )}
+      </FilterDataProvider>
     </div>
   );
 }
